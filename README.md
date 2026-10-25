@@ -44,7 +44,7 @@ SQLi-Labs Platform Architecture
 └───────────────────────────┬─────────────────────────────────┘
                             │ Pooled MySQL Connector
 ┌───────────────────────────▼─────────────────────────────────┐
-│ MariaDB / MySQL 8.0 Database (Port 3306)                    │
+│  MySQL 8.0 Database (Port 3306)                    │
 │  ├── products (Public catalog items)                        │
 │  ├── users (Authentication accounts)                        │
 │  └── admin_secrets (Confidential CTF flags & API keys)      │
