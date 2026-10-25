@@ -64,34 +64,7 @@ SQLi-Labs Platform Architecture
 
 ---
 
-## Major Enhancements & Key Features
 
-### 1. Modernized Security-Terminal UI/UX
-- Responsive, dark cybersecurity-lab theme with typography (`DM Sans` + `DM Mono`), elevation shadows, and status indicators.
-- Live database connection status monitor (`Connected: MariaDB 10.11` / `Offline`).
-- Global and challenge-level **Dual-Mode Switcher** with real-time architectural explanations.
-- Fully responsive desktop two-column split and mobile-optimized card layouts.
-
-### 2. Enhanced Hits Display & Real-Time Query Visualizer
-- **SQL Syntax Tokenizer & Highlighter:** Syntax-highlights SQL keywords, strings, numbers, comments, and identifiers.
-- **Injected Payload Highlighter:** Pinpoints and pulses the exact user payload within the generated SQL command.
-- **Query Diff & Inspection Tab:** Contrasts the intended developer query against the actual executed query to expose parser alterations.
-- **Execution Latency Meter:** Displays exact server query latency with a visual progress bar and alert flags for time-delay side channels (>1500 ms).
-- **Leaked Secret Extractor:** Automatically parses XPath error reflections (e.g. `XPATH syntax error: '~...'`) and highlights leaked values in an exfiltrated secret callout card.
-- **Enhanced Results Grid:** Formatted table with row counters, search filtering, and automatic badges for exfiltrated CTF flags (`FLAG{...}`).
-- **Raw JSON Inspector:** Full JSON envelope inspector with 1-click clipboard copying.
-
-### 3. Comprehensive Injection Playbook & Examples
-- Built-in library of **24+ realistic attack scenarios and defense checks** categorized by difficulty (`Beginner`, `Intermediate`, `Advanced`).
-- **1-Click "Load Payload"** into forms for instant hands-on experimentation.
-- Deep explanations of SQL parser mechanics, real-world context, and side-by-side expected responses for both Vulnerable and Secure modes.
-- **Progressive Hint Walkthrough:** Step-by-step guidance that can be revealed progressively or all at once.
-
-### 4. Live Database Explorer & Sandbox Reset
-- Built-in **Database Schema Explorer** accessible from the navigation bar, displaying tables (`products`, `users`, `admin_secrets`), column definitions, data types, and row counts.
-- **1-Click Database Reset** (`POST /api/reset-db`) allowing students to restore initial seed data anytime.
-
----
 
 ## Quickstart Guide
 
@@ -186,7 +159,34 @@ sqli-labs/
 │   └── package.json
 └── docker-compose.yml
 ```
+## Major Enhancements & Key Features
 
+### 1. Modernized Security-Terminal UI/UX
+- Responsive, dark cybersecurity-lab theme with typography (`DM Sans` + `DM Mono`), elevation shadows, and status indicators.
+- Live database connection status monitor (`Connected: MariaDB 10.11` / `Offline`).
+- Global and challenge-level **Dual-Mode Switcher** with real-time architectural explanations.
+- Fully responsive desktop two-column split and mobile-optimized card layouts.
+
+### 2. Enhanced Hits Display & Real-Time Query Visualizer
+- **SQL Syntax Tokenizer & Highlighter:** Syntax-highlights SQL keywords, strings, numbers, comments, and identifiers.
+- **Injected Payload Highlighter:** Pinpoints and pulses the exact user payload within the generated SQL command.
+- **Query Diff & Inspection Tab:** Contrasts the intended developer query against the actual executed query to expose parser alterations.
+- **Execution Latency Meter:** Displays exact server query latency with a visual progress bar and alert flags for time-delay side channels (>1500 ms).
+- **Leaked Secret Extractor:** Automatically parses XPath error reflections (e.g. `XPATH syntax error: '~...'`) and highlights leaked values in an exfiltrated secret callout card.
+- **Enhanced Results Grid:** Formatted table with row counters, search filtering, and automatic badges for exfiltrated CTF flags (`FLAG{...}`).
+- **Raw JSON Inspector:** Full JSON envelope inspector with 1-click clipboard copying.
+
+### 3. Comprehensive Injection Playbook & Examples
+- Built-in library of **24+ realistic attack scenarios and defense checks** categorized by difficulty (`Beginner`, `Intermediate`, `Advanced`).
+- **1-Click "Load Payload"** into forms for instant hands-on experimentation.
+- Deep explanations of SQL parser mechanics, real-world context, and side-by-side expected responses for both Vulnerable and Secure modes.
+- **Progressive Hint Walkthrough:** Step-by-step guidance that can be revealed progressively or all at once.
+
+### 4. Live Database Explorer & Sandbox Reset
+- Built-in **Database Schema Explorer** accessible from the navigation bar, displaying tables (`products`, `users`, `admin_secrets`), column definitions, data types, and row counts.
+- **1-Click Database Reset** (`POST /api/reset-db`) allowing students to restore initial seed data anytime.
+
+---
 ---
 
 ## Educational Notice
