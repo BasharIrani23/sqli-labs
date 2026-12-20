@@ -1,0 +1,64 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: sqlilabs-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: sqlilabs_root_pw
+      MYSQL_DATABASE: sakila
+    ports:
+      - "3306:3306"
+    volumes:
+      - sakila_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-psqlilabs_root_pw"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  sakila-init:
+    build: ./backend
+    container_name: sqlilabs-sakila-init
+    command: ["python", "init_sakila.py"]
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: sqlilabs_root_pw
+      DB_NAME: sakila
+      SAKILA_EXTRA_TRANSACTIONS: 8000
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build: ./backend
+    container_name: sqlilabs-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: sqlilabs_root_pw
+      DB_NAME: sakila
+    ports:
+      - "5000:5000"
+    depends_on:
+      sakila-init:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5000
+    container_name: sqlilabs-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  sakila_db_data:

@@ -1,0 +1,37 @@
+"""Challenge 2: UNION-based SQL injection against Sakila's film catalogue."""
+from flask import Blueprint, request
+import mysql.connector
+from db_connection import get_conn
+from utils import timed_execute, challenge_response, require_json_fields
+
+bp = Blueprint("union_based", __name__, url_prefix="/api/challenge/union-based")
+
+
+@bp.route("", methods=["POST"])
+@require_json_fields("mode", "search")
+def union_based():
+    data = request.get_json()
+    mode = data["mode"]
+    search = str(data["search"])
+    conn = get_conn()
+    cursor = conn.cursor()
+    try:
+        if mode == "vulnerable":
+            query = f"SELECT film_id, title, rental_rate FROM film WHERE title LIKE '%{search}%'"
+            query_shown = query
+            try:
+                rows, columns, elapsed = timed_execute(cursor, query)
+                return challenge_response(query_shown, mode, success=True, columns=columns, rows=rows, elapsed_ms=elapsed)
+            except mysql.connector.Error as db_err:
+                return challenge_response(query_shown, mode, success=False, error=str(db_err.msg))
+        query = "SELECT film_id, title, rental_rate FROM film WHERE title LIKE %s"
+        param = f"%{search}%"
+        query_shown = f"{query}   -- params: ({param!r},)"
+        try:
+            rows, columns, elapsed = timed_execute(cursor, query, (param,))
+            return challenge_response(query_shown, mode, success=True, columns=columns, rows=rows, elapsed_ms=elapsed)
+        except mysql.connector.Error as db_err:
+            return challenge_response(query_shown, mode, success=False, error=str(db_err.msg))
+    finally:
+        cursor.close()
+        conn.close()
