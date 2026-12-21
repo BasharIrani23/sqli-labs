@@ -4,8 +4,6 @@ An interactive, containerized laboratory platform for teaching SQL Injection att
 and defenses — Graduation Project, Faculty of Information Technology,
 Middle East University.
 
-**Team:** Alaa Asharf, Bassam Hamad, Yanal Al-Ali  
-**Supervisor:** Dr. Nadia Alfriehat
 
 > ⚠️ **For isolated, educational use only.** This application contains
 > intentionally vulnerable endpoints (SQL injection). Never expose it to
